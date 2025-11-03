@@ -1,0 +1,47 @@
+#include <TM1637Display.h>
+
+// TM1637 connections
+#define CLK 2
+#define DIO 3
+TM1637Display display(CLK, DIO);
+
+// LED pins
+#define RED 8
+#define YELLOW 9
+#define GREEN 10
+
+void setup() {
+  pinMode(RED, OUTPUT);
+  pinMode(YELLOW, OUTPUT);
+  pinMode(GREEN, OUTPUT);
+  display.setBrightness(7); // Brightness: 0–7
+}
+
+void loop() {
+  // RED light countdown (Stop)
+  for (int i = 10; i >= 0; i--) {
+    digitalWrite(RED, HIGH);
+    digitalWrite(YELLOW, LOW);
+    digitalWrite(GREEN, LOW);
+    display.showNumberDecEx(i, 0b01000000, true); // Display countdown with colon
+    delay(1000);
+  }
+
+  // YELLOW light countdown (Ready)
+  for (int i = 3; i >= 0; i--) {
+    digitalWrite(RED, LOW);
+    digitalWrite(YELLOW, HIGH);
+    digitalWrite(GREEN, LOW);
+    display.showNumberDec(i, true);
+    delay(1000);
+  }
+
+  // GREEN light countdown (Go)
+  for (int i = 10; i >= 0; i--) {
+    digitalWrite(RED, LOW);
+    digitalWrite(YELLOW, LOW);
+    digitalWrite(GREEN, HIGH);
+    display.showNumberDec(i, true);
+    delay(1000);
+  }
+}
